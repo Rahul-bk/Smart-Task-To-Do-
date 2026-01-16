@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTask | Intelligent To-Do</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8">
+                <!-- App Header -->
+                <header class="app-header d-flex flex-column flex-md-row justify-content-between align-items-center mb-5">
+                    <div class="logo-area text-center text-md-start mb-4 mb-md-0">
+                        <h1 class="display-4 fw-bold">SmartTask<span>.</span></h1>
+                        <p class="text-dim mb-0 text-uppercase ls-2">Productivity Evolved</p>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <button id="themeToggle" class="btn btn-theme-toggle animate-float" title="Switch Theme">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <div class="stats-card glass d-flex align-items-center p-3 animate-float" style="animation-delay: 0.2s;">
+                            <div class="progress-circle me-3" id="progressCircle">
+                                <svg>
+                                    <circle cx="25" cy="25" r="22"></circle>
+                                    <circle cx="25" cy="25" r="22" id="progressValue"></circle>
+                                </svg>
+                                <span id="progressPercent">0%</span>
+                            </div>
+                            <div class="stats-info">
+                                <p class="mb-0 text-theme-stats"><span id="completedCount" class="fw-bold">0</span> / <span id="totalCount">0</span></p>
+                                <small class="text-dim fw-bold">TASKS READY</small>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Input Section -->
+                <section class="input-section glass p-4 mb-4">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label text-dim small fw-bold text-uppercase mb-2">New Task</label>
+                            <input type="text" id="taskInput" class="form-control custom-input" placeholder="What's on your mind?" autocomplete="off">
+                        </div>
+                        <div class="col-12 col-md-8">
+                            <label class="form-label text-dim small fw-bold text-uppercase mb-2">Priority</label>
+                            <div class="priority-selector d-flex gap-2" id="mainPrioritySelector">
+                                <button type="button" class="btn priority-toggle low" data-priority="low">Low</button>
+                                <button type="button" class="btn priority-toggle medium active" data-priority="medium">Medium</button>
+                                <button type="button" class="btn priority-toggle high" data-priority="high">High</button>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4 d-flex align-items-end">
+                            <button id="addTaskBtn" class="btn btn-primary-aurora w-100 d-flex align-items-center justify-content-center gap-2">
+                                <i class="fas fa-plus"></i> Add Task
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Filters Section -->
+                <section class="filters-section d-flex flex-wrap justify-content-between align-items-center mb-4 px-2">
+                    <div class="filter-tabs d-flex gap-1 p-1 glass">
+                        <button class="filter-btn btn btn-sm active" data-filter="all">All</button>
+                        <button class="filter-btn btn btn-sm" data-filter="active">Active</button>
+                        <button class="filter-btn btn btn-sm" data-filter="completed">Done</button>
+                    </div>
+                    <button id="clearCompleted" class="btn btn-link btn-sm text-danger-soft text-decoration-none fw-bold">
+                        <i class="fas fa-trash-can me-1"></i> CLEAR DONE
+                    </button>
+                </section>
+
+                <!-- List Section -->
+                <section class="list-section">
+                    <ul id="taskList" class="list-unstyled">
+                        <!-- Tasks go here -->
+                    </ul>
+                    <div id="emptyState" class="empty-state text-center py-5">
+                        <div class="empty-icon-wrap mb-3">
+                            <i class="fas fa-sparkles display-3 opacity-25"></i>
+                        </div>
+                        <p class="text-dim fw-medium">Your list is sparkling clean!</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Modal for Editing -->
+    <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-modal border-0">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold">Refine Task</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-4">
+                        <label class="form-label text-dim small fw-bold text-uppercase mb-2">Task Name</label>
+                        <input type="text" id="editTaskInput" class="form-control custom-input">
+                    </div>
+                    <div>
+                        <label class="form-label text-dim small fw-bold text-uppercase mb-2">Update Priority</label>
+                        <div class="priority-selector d-flex gap-2" id="modalPrioritySelector">
+                            <button type="button" class="btn priority-toggle low" data-priority="low">Low</button>
+                            <button type="button" class="btn priority-toggle medium" data-priority="medium">Medium</button>
+                            <button type="button" class="btn priority-toggle high" data-priority="high">High</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light-soft px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="saveEdit" class="btn btn-primary-aurora px-4">Update</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
